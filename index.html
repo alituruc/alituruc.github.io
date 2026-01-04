@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dünyanın En Güzel Kızı</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff;text-align:center}
+
+.intro{margin:20px 15px;color:#444;font-size:15px}
+.logo{width:170px;margin:15px auto}
+
+.search-box{width:90%;max-width:480px;margin:auto;position:relative}
+#searchInput{
+width:100%;
+padding:14px 48px;
+border-radius:25px;
+border:1px solid #ddd;
+font-size:16px;
+outline:none
+}
+#searchBtn{
+position:absolute;
+left:12px;
+top:10px;
+background:none;
+border:none;
+font-size:20px;
+cursor:pointer
+}
+.mic{position:absolute;right:14px;top:12px}
+
+.menu{
+display:none;
+gap:18px;
+padding:10px;
+border-bottom:1px solid #ddd;
+overflow-x:auto
+}
+.menu span{cursor:pointer;font-size:14px;white-space:nowrap}
+.menu .active{color:#1a0dab;font-weight:bold}
+
+.results{display:none}
+
+.image-grid,.video-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+gap:12px;
+margin:20px auto;
+padding:0 10px;
+max-width:1000px
+}
+
+img,video{width:100%;border-radius:12px}
+a{display:block;margin-top:4px;font-size:12px;color:#d63384;text-decoration:none}
+
+.lightbox{
+position:fixed;inset:0;
+background:rgba(0,0,0,.9);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:99
+}
+.lightbox img{max-width:90%;max-height:90%}
+
+.news{max-width:800px;margin:auto;padding:20px;text-align:left;line-height:1.7}
+
+.timer{margin:20px auto;color:#d63384;font-size:16px}
+.hourglass{font-size:42px;animation:spin 2s linear infinite}
+
+@keyframes spin{
+0%{transform:rotate(0)}
+100%{transform:rotate(180deg)}
+}
+
+.heart{
+position:fixed;
+font-size:22px;
+animation:floatUp 2s ease forwards;
+pointer-events:none
+}
+@keyframes floatUp{
+from{opacity:1;transform:translateY(0)}
+to{opacity:0;transform:translateY(-120px) scale(1.6)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+Dünyanın en güzel kızını bulmama yardımcı olur musun?<br>
+Arama yerine <b>"dünyanın en güzel kızı"</b> yaz.
+</div>
+
+<img class="logo"
+src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png">
+
+<div class="search-box">
+<button id="searchBtn">🔍</button>
+<input id="searchInput" autocomplete="off">
+<span class="mic">🎤</span>
+</div>
+
+<div class="menu" id="menu">
+<span class="active" onclick="showTab('images',this)">Fotoğraflar</span>
+<span onclick="showTab('videos',this)">Videolar</span>
+<span onclick="showTab('news',this)">Haberler</span>
+<span onclick="showTab('date',this)">Tarih</span>
+</div>
+
+<div class="results" id="results">
+
+<p>
+Bunu mu demek istediniz?
+<b style="color:#d63384;cursor:pointer" onclick="heartExplosion()">Hamide Sima</b>
+</p>
+
+<!-- FOTOĞRAFLAR -->
+<div id="images" class="tab">
+<div class="image-grid">
+<script>
+for(let i=1;i<=9;i++){
+document.write(`
+<div>
+<img src="images/${i}.jpg" onclick="openImg(this)">
+<a href="images/${i}.jpg" target="_blank">dunyanin-en-guzel-kizi.com</a>
+</div>
+`);
+}
+</script>
+</div>
+</div>
+
+<!-- VİDEOLAR -->
+<div id="videos" class="tab" style="display:none">
+<div class="video-grid">
+<script>
+for(let i=1;i<=3;i++){
+document.write(`
+<div>
+<video muted loop autoplay playsinline>
+<source src="videos/video${i}.mp4" type="video/mp4">
+</video>
+<a href="videos/video${i}.mp4" target="_blank">dunyanin-en-guzel-kizi.com</a>
+</div>
+`);
+}
+</script>
+</div>
+</div>
+
+<!-- HABERLER -->
+<div id="news" class="tab" style="display:none">
+<div class="news">
+<h3>💌 7. Ayımız Kutlu Olsun Sevgilim</h3>
+<p>
+7 ay önce başlayan bu hikâyede,<br>
+defalarca arattım ama cevap hep sendin.<br><br>
+<b>Seni çok seviyorum 💗</b>
+</p>
+</div>
+</div>
+
+<!-- TARİH -->
+<div id="date" class="tab" style="display:none">
+<div class="timer">
+<div class="hourglass">⏳</div>
+<p><b>16 Haziran 2025 • 01:42</b></p>
+<div id="counter"></div>
+</div>
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeImg()">
+<img id="lightImg">
+</div>
+
+<script>
+const input=document.getElementById("searchInput");
+const btn=document.getElementById("searchBtn");
+const results=document.getElementById("results");
+const menu=document.getElementById("menu");
+const intro=document.getElementById("intro");
+
+function normalize(t){
+return t.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.trim();
+}
+
+function runSearch(){
+const v = normalize(input.value);
+if(v === "dunyanin en guzel kizi"){
+results.style.display="block";
+menu.style.display="flex";
+intro.style.display="none";
+}
+}
+
+btn.addEventListener("click", runSearch);
+input.addEventListener("keydown", e=>{
+if(e.key==="Enter"){ runSearch(); }
+});
+
+function showTab(tab,el){
+document.querySelectorAll(".menu span").forEach(s=>s.classList.remove("active"));
+el.classList.add("active");
+document.querySelectorAll(".tab").forEach(t=>t.style.display="none");
+document.getElementById(tab).style.display="block";
+}
+
+function openImg(img){
+lightbox.style.display="flex";
+lightImg.src=img.src;
+}
+function closeImg(){lightbox.style.display="none";}
+
+function heartExplosion(){
+for(let i=0;i<25;i++){
+const h=document.createElement("div");
+h.className="heart";
+h.innerText="💗";
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=(window.innerHeight-50)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}
+}
+
+const startDate=new Date(2025,5,16,1,42,0);
+function updateCounter(){
+const now=new Date();
+let d=Math.floor((now-startDate)/1000);
+const days=Math.floor(d/86400);d%=86400;
+const h=Math.floor(d/3600);d%=3600;
+const m=Math.floor(d/60);const s=d%60;
+counter.innerHTML=`${days} gün ${h} saat ${m} dakika ${s} saniyedir sevgiliyiz 💕`;
+}
+setInterval(updateCounter,1000);updateCounter();
+
+/* 👻 Hayalet yazı */
+const ghost="dünyanın en güzel kızı";
+let gi=0;
+function ghostType(){
+if(input.value!=="") return;
+if(gi<=ghost.length){
+input.placeholder=ghost.slice(0,gi++);
+setTimeout(ghostType,120);
+}else{
+setTimeout(()=>{gi=0;ghostType()},5000);
+}
+}
+setTimeout(ghostType,600);
+</script>
+
+</body>
+</html>
