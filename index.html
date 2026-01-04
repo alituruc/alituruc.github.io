@@ -4,146 +4,133 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dünyanın En Güzel Kızı</title>
-
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #fff;
-  color: #202124;
-}
-
-header {
-  padding: 20px;
-  text-align: center;
-}
-
-input {
-  width: 90%;
-  max-width: 500px;
-  padding: 14px;
-  font-size: 16px;
-  border-radius: 24px;
-  border: 1px solid #ddd;
-}
-
-.menu {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  border-bottom: 1px solid #ddd;
-  padding: 10px 0;
-}
-
-.menu button {
-  background: none;
-  border: none;
-  font-size: 14px;
-  padding: 8px;
-}
-
-.menu button.active {
-  border-bottom: 2px solid #1a73e8;
-  color: #1a73e8;
-}
-
-.section {
-  display: none;
-  padding: 10px;
-}
-
-.section.active {
-  display: block;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.grid img, video {
-  width: 100%;
-  border-radius: 10px;
-}
+body { margin:0; font-family: Arial, sans-serif; background:#fff; color:#202124; }
+header { text-align:center; padding:20px; }
+input { width:90%; max-width:500px; padding:14px; font-size:16px; border-radius:24px; border:1px solid #ddd; }
+.menu { display:flex; justify-content:center; gap:15px; border-bottom:1px solid #ddd; padding:10px 0; }
+.menu button { background:none; border:none; font-size:14px; padding:8px; }
+.menu button.active { border-bottom:2px solid #1a73e8; color:#1a73e8; }
+.section { display:none; padding:10px; }
+.section.active { display:block; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.grid img, .grid video { width:100%; border-radius:10px; cursor:pointer; }
+#modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; z-index:1000; }
+#modal img, #modal video { max-width:95%; max-height:95%; }
+#modal video { outline:none; }
+#close { position:absolute; top:10px; right:20px; font-size:30px; color:#fff; cursor:pointer; }
+.heart { position:fixed; top:50%; left:50%; font-size:50px; color:pink; transform:translate(-50%,-50%) scale(0); transition: transform 0.5s; }
+.heart.show { transform:translate(-50%,-50%) scale(1); }
+#timer { text-align:center; padding:10px; font-size:16px; color:#555; }
 </style>
 </head>
-
 <body>
 
 <header id="intro">
-  <p>dünyanın en güzel kızını bulmama yardımcı olur musun?<br>
-  arama yerine “dünyanın en güzel kızı” yaz.</p>
-  <input id="search" placeholder="dünyanın en güzel kızı">
+<p>dünyanın en güzel kızını bulmama yardımcı olur musun?<br>
+arama yerine “dünyanın en güzel kızı” yaz.</p>
+<input id="search" placeholder="dünyanın en güzel kızı">
 </header>
 
 <div class="menu" id="menu" style="display:none;">
-  <button class="active" onclick="openTab('photos')">Fotoğraflar</button>
-  <button onclick="openTab('videos')">Videolar</button>
+<button class="active" onclick="openTab('photos')">Fotoğraflar</button>
+<button onclick="openTab('videos')">Videolar</button>
+<button onclick="openTab('news')">Haberler</button>
+<button onclick="openTab('date')">Tarih</button>
 </div>
 
 <div id="photos" class="section active">
-  <div class="grid">
-    <img src="foto1.jpg">
-    <img src="foto2.jpg">
-    <img src="foto3.jpg">
-    <img src="foto4.jpg">
-    <img src="foto5.jpg">
-    <img src="foto6.jpg">
-    <img src="foto7.jpg">
-    <img src="foto8.jpg">
-    <img src="foto9.jpg">
-  </div>
+<div class="grid">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+<img src="foto6.jpg">
+<img src="foto7.jpg">
+<img src="foto8.jpg">
+<img src="foto9.jpg">
+</div>
 </div>
 
 <div id="videos" class="section">
-  <div class="grid">
-    <video autoplay muted loop playsinline>
-      <source src="video1.mp4" type="video/mp4">
-    </video>
-    <video autoplay muted loop playsinline>
-      <source src="video2.mp4" type="video/mp4">
-    </video>
-    <video autoplay muted loop playsinline>
-      <source src="video3.mp4" type="video/mp4">
-    </video>
-  </div>
+<div class="grid">
+<video autoplay muted loop playsinline>
+<source src="video1.mp4" type="video/mp4">
+</video>
+<video autoplay muted loop playsinline>
+<source src="video2.mp4" type="video/mp4">
+</video>
+<video autoplay muted loop playsinline>
+<source src="video3.mp4" type="video/mp4">
+</video>
+</div>
 </div>
 
-<script>
-const input = document.getElementById("search");
+<div id="news" class="section">
+<p>7. ayımız kutlu olsun sevgilim ❤️</p>
+</div>
 
-input.addEventListener("keydown", function(e) {
-  if (e.key === "Enter") checkSearch();
+<div id="date" class="section">
+<p id="timer">Sevdiğimiz süre: </p>
+</div>
+
+<!-- TAM EKRAN MODAL -->
+<div id="modal" onclick="closeModal(event)">
+<span id="close">&times;</span>
+<img id="modalImg">
+<video id="modalVideo" controls autoplay></video>
+</div>
+
+<!-- HAMİDE SİMA KALP ANİMASYONU -->
+<div class="heart" id="heart">❤️</div>
+
+<script>
+const input=document.getElementById("search");
+input.addEventListener("keydown",e=>{if(e.key==="Enter") checkSearch();});
+function normalize(text){return text.toLowerCase().replaceAll("ı","i").replaceAll("ü","u").replaceAll("ö","o").replaceAll("ş","s").replaceAll("ç","c").replaceAll("ğ","g");}
+function checkSearch(){if(normalize(input.value).includes("dunyanin en guzel kizi")){document.getElementById("intro").style.display="none";document.getElementById("menu").style.display="flex";}}
+
+// TABLAR
+function openTab(id){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+event.target.classList.add("active");
+}
+
+// TAM EKRAN FOTO/VIDEO
+const modal=document.getElementById("modal");
+const modalImg=document.getElementById("modalImg");
+const modalVideo=document.getElementById("modalVideo");
+
+document.querySelectorAll(".grid img").forEach(img=>{
+img.addEventListener("click",()=>{modal.style.display="flex"; modalImg.src=img.src; modalImg.style.display="block"; modalVideo.style.display="none";});
 });
 
-function normalize(text) {
-  return text
-    .toLowerCase()
-    .replaceAll("ı","i")
-    .replaceAll("ü","u")
-    .replaceAll("ö","o")
-    .replaceAll("ş","s")
-    .replaceAll("ç","c")
-    .replaceAll("ğ","g");
-}
+document.querySelectorAll(".grid video").forEach(video=>{
+video.addEventListener("click",()=>{modal.style.display="flex"; modalVideo.src=video.querySelector("source").src; modalVideo.style.display="block"; modalImg.style.display="none"; modalVideo.play();});
+});
 
-function checkSearch() {
-  const val = normalize(input.value);
-  if (val.includes("dunyanin en guzel kizi")) {
-    document.getElementById("intro").style.display = "none";
-    document.getElementById("menu").style.display = "flex";
-  }
-}
+function closeModal(e){if(e.target==modal||e.target.id=="close"){modal.style.display="none"; modalVideo.pause();}}
 
-function openTab(id) {
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+// HAMİDE SİMA KALP
+document.querySelectorAll(".grid img").forEach(img=>{img.addEventListener("click",()=>{document.getElementById("heart").classList.add("show"); setTimeout(()=>{document.getElementById("heart").classList.remove("show");},1000);});});
+document.querySelectorAll(".grid video").forEach(video=>{video.addEventListener("click",()=>{document.getElementById("heart").classList.add("show"); setTimeout(()=>{document.getElementById("heart").classList.remove("show");},1000);});});
 
-  document.querySelectorAll(".menu button").forEach(b => b.classList.remove("active"));
-  event.target.classList.add("active");
+// SÜRE SAYACI
+function updateTimer(){
+const start=new Date("2025-06-16T01:42:00");
+const now=new Date();
+let diff=Math.floor((now-start)/1000);
+const days=Math.floor(diff/86400); diff%=86400;
+const hours=Math.floor(diff/3600); diff%=3600;
+const minutes=Math.floor(diff/60); const seconds=diff%60;
+document.getElementById("timer").innerText=`Sevdiğimiz süre: ${days} gün ${hours} saat ${minutes} dakika ${seconds} saniye`;
 }
+setInterval(updateTimer,1000);
+updateTimer();
 </script>
 
 </body>
-</html>
+  </html>
